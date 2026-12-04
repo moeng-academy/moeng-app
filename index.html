@@ -565,6 +565,50 @@ body.kiosk .topbar{background:#FFFDF9}
 .vw{padding:5px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--ink-70);box-shadow:0 1px 3px rgba(29,27,32,.04)}
 .vw.on{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 6px 12px -8px rgba(223,76,57,.9)}
 
+/* ============ AI 발음 클리닉 ============ */
+.clinic{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#FFFBF4 100%)}
+.clinic-top{display:flex;align-items:flex-start;gap:9px}
+.clinic-ico{width:34px;height:34px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;background:linear-gradient(140deg,#FDECE8,#FFF6D9);border:1px solid #F6DCD5}
+.clinic-ico svg{width:18px;height:18px}
+.clinic-t{font-size:13px;font-weight:900;letter-spacing:-.035em;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.clinic-s{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.pl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
+.pl-tab{padding:6px 3px 5px;border-radius:12px;border:1px solid var(--line);background:#fff;text-align:center;transition:background .15s,border-color .15s}
+.pl-tab b{display:block;font-size:12px;font-weight:900;letter-spacing:-.02em;color:var(--ink-70)}
+.pl-tab span{display:block;font-size:9.5px;font-weight:800;color:var(--muted);margin-top:1px;letter-spacing:-.03em}
+.pl-tab.on{background:var(--ink);border-color:var(--ink);box-shadow:0 8px 16px -12px rgba(29,27,32,.9)}
+.pl-tab.on b{color:#fff}
+.pl-tab.on span{color:rgba(255,255,255,.6)}
+.pl-stage{margin-top:9px;border-radius:15px;background:#FBF6EE;border:1px solid var(--line-soft);padding:7px 6px 3px}
+.pl-stage svg{width:100%;height:auto}
+.pl-duo{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.pl-duo-i{position:relative}
+.pl-duo-i .cap{position:absolute;left:7px;top:1px;font-size:10px;font-weight:900;letter-spacing:.04em;color:var(--muted)}
+.pl-duo-i .cap b{color:var(--coral)}
+.pl-title{margin-top:9px;font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+.pl-title em{font-style:normal;font-size:9.5px;font-weight:900;color:var(--coral);letter-spacing:.06em;margin-right:5px}
+.pl-steps{margin-top:5px}
+.pl-step{display:flex;gap:7px;padding:4px 0;font-size:11.5px;line-height:1.5;font-weight:700;color:var(--ink-70)}
+.pl-step + .pl-step{border-top:1px dashed var(--line)}
+.pl-step > b{flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:var(--coral-soft);color:var(--coral);font-size:10px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.pl-words{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.pl-row{display:flex;align-items:center;gap:5px;width:100%}
+.pl-row + .pl-row{margin-top:5px}
+.pl-vs{font-size:9.5px;font-weight:900;color:var(--muted);padding:0 1px;flex:0 0 auto}
+.pl-word{display:inline-flex;align-items:center;gap:5px;padding:6px 9px 6px 10px;border-radius:999px;border:1px solid #EADFD2;background:#fff;box-shadow:0 1px 3px rgba(29,27,32,.05);transition:.12s}
+.pl-word:active{background:var(--coral-soft);border-color:#F0C8BF}
+.pl-word b{font-size:12px;font-weight:900;letter-spacing:-.01em}
+.pl-word span{font-size:9.5px;font-weight:800;color:var(--muted)}
+.pl-word svg{width:12px;height:12px;flex:0 0 auto}
+.pl-word.on{background:var(--coral);border-color:var(--coral);box-shadow:0 8px 14px -10px rgba(223,76,57,.95)}
+.pl-word.on b{color:#fff}
+.pl-word.on span{color:rgba(255,255,255,.78)}
+.pl-word.on svg path{stroke:#fff}
+.pl-kor{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;margin-top:9px;border-radius:12px;background:var(--gold-soft);color:#6B4E06;font-size:11.5px;font-weight:900;letter-spacing:-.02em;border:1px solid #F5E4B7}
+.pl-kor svg{width:13px;height:13px}
+.pl-kor:active{background:#FDEDC0}
+.pl-hint{font-size:9.5px;color:var(--muted);font-weight:700;margin-top:7px;text-align:center;line-height:1.4}
+
 /* hero 상태 변형 */
 .hero-att .ok.bad{background:rgba(223,76,57,.2);border-color:rgba(240,140,124,.36);color:#FFC2B6}
 .hero-att .ok.bad i{background:var(--coral);color:#fff}
@@ -869,6 +913,36 @@ body.kiosk .topbar{background:#FFFDF9}
           </div>
           <div class="chip gold">이어보기</div>
         </div>
+      </div>
+
+      <div class="card clinic" id="plCard" style="margin-top:11px">
+        <div class="clinic-top">
+          <div class="clinic-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#DF4C39" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4a2.6 2.6 0 0 1 2.6 2.6v4.3a2.6 2.6 0 0 1-5.2 0V7A2.6 2.6 0 0 1 12 4.4Z"/><path d="M6.6 11.4a5.4 5.4 0 0 0 10.8 0"/><path d="M12 17v2.6"/></svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="clinic-t">AI 발음 클리닉 <span class="chip coral">NEW</span></div>
+            <div class="clinic-s">오늘의 입모양 · 단어를 누르면 원어민 발음이 나와요</div>
+          </div>
+          <div class="chip ink">3강</div>
+        </div>
+
+        <div class="pl-tabs" id="plTabs">
+          <button class="pl-tab on" data-pl="th"><b>th</b><span>/θ/ · /ð/</span></button>
+          <button class="pl-tab" data-pl="rl"><b>r · l</b><span>혀 위치</span></button>
+          <button class="pl-tab" data-pl="fp"><b>f · p</b><span>바람 차이</span></button>
+        </div>
+
+        <div class="pl-stage" id="plStage"></div>
+        <div class="pl-title" id="plTitle"></div>
+        <div class="pl-steps" id="plSteps"></div>
+        <div class="pl-words" id="plWords"></div>
+
+        <button class="pl-kor" id="plKor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8A6100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 9.5a4 4 0 0 1 0 5"/><path d="M19.5 7a7.5 7.5 0 0 1 0 10"/></svg>
+          한국어 설명 듣기 · AI 코치
+        </button>
+        <div class="pl-hint">소리는 기기 음성(TTS)으로 나와요 · 이어폰으로 들으면 더 정확해요</div>
       </div>
 
       <div class="card" style="margin-top:11px">
@@ -2119,6 +2193,179 @@ body.kiosk .topbar{background:#FFFDF9}
   q('#qrClose') && q('#qrClose').addEventListener('click', function(){ qrOpen(false); });
   q('#qrClose2') && q('#qrClose2').addEventListener('click', function(){ qrOpen(false); });
   q('#qrSheet') && q('#qrSheet').addEventListener('click', function(e){ if(e.target.id === 'qrSheet') qrOpen(false); });
+
+  /* ================= AI 발음 클리닉 ================= */
+  var SPK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#DF4C39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.6 9.8a3.2 3.2 0 0 1 0 4.4"/></svg>';
+
+  var PL = {
+    th: {
+      no: 'LESSON 1',
+      title: 'th 소리 · 혀끝을 살짝 물고 바람 빼기',
+      svg: [
+        '<svg viewBox="0 0 300 158" role="img" aria-label="th 발음 혀 위치 단면도">',
+        '<path d="M252 54C236 30 198 22 148 22S66 34 56 58" fill="none" stroke="#E6D6C4" stroke-width="10" stroke-linecap="round"/>',
+        '<path d="M56 58c-8 18-8 32 0 50" fill="none" stroke="#E6D6C4" stroke-width="10" stroke-linecap="round"/>',
+        '<path d="M56 114c4-26 40-38 88-36s68 12 86 22c11 6 5 20-14 20L72 122c-14 0-19-2-16-8Z" fill="#F7B6A9" stroke="#DF4C39" stroke-width="2.2" stroke-linejoin="round"/>',
+        '<rect x="230" y="44" width="28" height="22" rx="7" fill="#fff" stroke="#CFC2B3" stroke-width="2.4"/>',
+        '<rect x="230" y="92" width="28" height="22" rx="7" fill="#fff" stroke="#CFC2B3" stroke-width="2.4"/>',
+        '<path d="M222 88C238 86 250 80 258 72c6-6 12 0 6 7-10 8-24 11-34 11Z" fill="#F7B6A9" stroke="#DF4C39" stroke-width="2.2" stroke-linejoin="round"/>',
+        '<path d="M266 90c13-3 21-10 27-21" fill="none" stroke="#5E9BB1" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>',
+        '<circle cx="280" cy="83" r="2" fill="#5E9BB1" opacity=".45"/>',
+        '<circle cx="289" cy="75" r="2.4" fill="#5E9BB1" opacity=".62"/>',
+        '<circle cx="295" cy="65" r="2.8" fill="#5E9BB1" opacity=".82"/>',
+        '<text x="14" y="150" font-size="13" font-weight="900" fill="#DF4C39" font-family="inherit">/θ/ · /ð/</text>',
+        '<text x="92" y="150" font-size="10.5" font-weight="800" fill="#847E88" font-family="inherit">혀끝을 윗니·아랫니 사이로 살짝</text>',
+        '</svg>'
+      ].join(''),
+      steps: [
+        '윗니와 아랫니 사이로 <strong style="color:var(--coral);font-weight:900">혀끝을 살짝 내밀어요.</strong> 거울로 보면 혀끝이 조금 보여야 해요.',
+        '그대로 숨을 부드럽게 내보내요. “쓰—” 하듯 바람만 새어 나가면 /θ/ (think · three).',
+        '목에 손을 대 봐요. 울림이 없으면 /θ/, 울리면 /ð/ (this · that)예요.',
+        '혀를 입 안에 두고 “ㅅ”으로 내면 think가 “싱크”처럼 들려요. 혀끝을 꼭 내밀어 주세요.'
+      ],
+      ko: '혀끝을 윗니와 아랫니 사이에 살짝 내밀고, 바람을 부드럽게 빼 주세요. 목이 울리지 않으면 쓰, 울리면 드 소리가 나요.',
+      pair: false,
+      words: [['think', '/θɪŋk/'], ['thank', '/θæŋk/'], ['this', '/ðɪs/'], ['three', '/θriː/']]
+    },
+    rl: {
+      no: 'LESSON 2',
+      title: 'r vs l · 혀끝이 닿으면 L, 안 닿으면 R',
+      svg: [
+        '<div class="pl-duo">',
+        '<div class="pl-duo-i"><div class="cap"><b>L</b> 혀끝 닿음</div>',
+        '<svg viewBox="0 0 150 124" role="img" aria-label="L 발음 혀 위치">',
+        '<path d="M128 42C118 24 92 17 62 19S28 30 22 48" fill="none" stroke="#E6D6C4" stroke-width="8" stroke-linecap="round"/>',
+        '<path d="M22 48c-4 13-4 25 0 37" fill="none" stroke="#E6D6C4" stroke-width="8" stroke-linecap="round"/>',
+        '<rect x="110" y="36" width="24" height="18" rx="6" fill="#fff" stroke="#CFC2B3" stroke-width="2"/>',
+        '<rect x="112" y="76" width="22" height="17" rx="6" fill="#fff" stroke="#CFC2B3" stroke-width="2"/>',
+        '<path d="M22 96c3-19 26-29 54-27 14 1 23 4 27 9 3 4 0 9-5 10l-14 3-48 12c-9 2-15 0-14-7Z" fill="#F7B6A9" stroke="#DF4C39" stroke-width="2.2" stroke-linejoin="round"/>',
+        '<path d="M100 78c-3-9-3-20-1-28 1-4 7-4 8 0 2 8 2 19 0 28Z" fill="#F7B6A9" stroke="#DF4C39" stroke-width="2.2" stroke-linejoin="round"/>',
+        '<circle cx="104" cy="50" r="4.6" fill="#DF4C39"/>',
+        '<circle cx="104" cy="50" r="8.6" fill="none" stroke="#DF4C39" stroke-width="1.6" opacity=".35"/>',
+        '<text x="44" y="119" font-size="10.5" font-weight="900" fill="#847E88" font-family="inherit">/l/ · light</text>',
+        '</svg></div>',
+        '<div class="pl-duo-i"><div class="cap"><b>R</b> 혀끝 안 닿음</div>',
+        '<svg viewBox="0 0 150 124" role="img" aria-label="R 발음 혀 위치">',
+        '<path d="M128 42C118 24 92 17 62 19S28 30 22 48" fill="none" stroke="#E6D6C4" stroke-width="8" stroke-linecap="round"/>',
+        '<path d="M22 48c-4 13-4 25 0 37" fill="none" stroke="#E6D6C4" stroke-width="8" stroke-linecap="round"/>',
+        '<rect x="110" y="36" width="24" height="18" rx="6" fill="#fff" stroke="#CFC2B3" stroke-width="2"/>',
+        '<rect x="112" y="76" width="22" height="17" rx="6" fill="#fff" stroke="#CFC2B3" stroke-width="2"/>',
+        '<path d="M22 96c3-19 26-29 54-27 14 1 23 4 27 9 3 4 0 9-5 10l-14 3-48 12c-9 2-15 0-14-7Z" fill="#F7B6A9" stroke="#DF4C39" stroke-width="2.2" stroke-linejoin="round"/>',
+        '<path d="M101 78c2-11-3-21-12-25-4-2-8 2-4 6 8 6 10 13 8 19Z" fill="#F7B6A9" stroke="#DF4C39" stroke-width="2.2" stroke-linejoin="round"/>',
+        '<path d="M86 47c-6-5-14-4-18 3" fill="none" stroke="#5E9BB1" stroke-width="2.2" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>',
+        '<text x="44" y="119" font-size="10.5" font-weight="900" fill="#847E88" font-family="inherit">/r/ · right</text>',
+        '</svg></div>',
+        '</div>'
+      ].join(''),
+      steps: [
+        '<strong style="color:var(--coral);font-weight:900">L</strong>은 혀끝을 윗니 바로 뒤 볼록한 잇몸(입천장)에 딱 붙이고 “을—” 하고 떼요. light · play.',
+        '<strong style="color:var(--coral);font-weight:900">R</strong>은 혀끝을 어디에도 대지 않고 안쪽으로 살짝 말아요. right · pray.',
+        '한국어 “ㄹ”은 L과 R 중간 소리라 둘 다 비슷하게 들려요. 거울로 혀끝이 닿는지 확인해 보세요.'
+      ],
+      ko: '엘은 혀끝을 윗니 바로 뒤 입천장에 붙이고, 알은 혀끝을 어디에도 대지 않고 뒤로 살짝 말아 주세요.',
+      pair: true,
+      words: [[['light', '/laɪt/'], ['right', '/raɪt/']], [['play', '/pleɪ/'], ['pray', '/preɪ/']]]
+    },
+    fp: {
+      no: 'LESSON 3',
+      title: 'f vs p · 바람이 계속 나가면 F, 터지면 P',
+      svg: [
+        '<div class="pl-duo">',
+        '<div class="pl-duo-i"><div class="cap"><b>F</b> 바람 계속</div>',
+        '<svg viewBox="0 0 150 124" role="img" aria-label="F 발음 입모양">',
+        '<path d="M126 40C116 22 90 16 60 18S26 30 20 48" fill="none" stroke="#E6D6C4" stroke-width="8" stroke-linecap="round"/>',
+        '<path d="M20 48c-4 13-4 25 0 37" fill="none" stroke="#E6D6C4" stroke-width="8" stroke-linecap="round"/>',
+        '<path d="M24 100c4-16 26-24 50-22 14 1 24 5 29 11 3 4 0 9-6 9l-58 6c-9 1-16-1-15-4Z" fill="#F7B6A9" stroke="#DF4C39" stroke-width="2.2" stroke-linejoin="round"/>',
+        '<rect x="104" y="38" width="24" height="20" rx="6" fill="#fff" stroke="#CFC2B3" stroke-width="2"/>',
+        '<path d="M92 80c12-13 30-15 42-12" fill="none" stroke="#EBA697" stroke-width="11" stroke-linecap="round"/>',
+        '<path d="M132 70c10-2 16-7 19-14" fill="none" stroke="#5E9BB1" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>',
+        '<circle cx="139" cy="60" r="2" fill="#5E9BB1" opacity=".45"/>',
+        '<circle cx="145" cy="51" r="2.4" fill="#5E9BB1" opacity=".7"/>',
+        '<text x="44" y="119" font-size="10.5" font-weight="900" fill="#847E88" font-family="inherit">/f/ · fan</text>',
+        '</svg></div>',
+        '<div class="pl-duo-i"><div class="cap"><b>P</b> 한 번 톡</div>',
+        '<svg viewBox="0 0 150 124" role="img" aria-label="P 발음 입모양">',
+        '<path d="M126 40C116 22 90 16 60 18S26 30 20 48" fill="none" stroke="#E6D6C4" stroke-width="8" stroke-linecap="round"/>',
+        '<path d="M20 48c-4 13-4 25 0 37" fill="none" stroke="#E6D6C4" stroke-width="8" stroke-linecap="round"/>',
+        '<path d="M24 102c4-16 26-24 50-22 14 1 24 5 29 11 3 4 0 9-6 9l-58 6c-9 1-16-1-15-4Z" fill="#F7B6A9" stroke="#DF4C39" stroke-width="2.2" stroke-linejoin="round"/>',
+        '<path d="M100 44c12 8 22 11 30 11" fill="none" stroke="#E8A79C" stroke-width="10" stroke-linecap="round"/>',
+        '<path d="M130 64c-8 1-18 4-30 8" fill="none" stroke="#E8A79C" stroke-width="10" stroke-linecap="round"/>',
+        '<path d="M136 56h11" fill="none" stroke="#DF4C39" stroke-width="2.4" stroke-linecap="round"/>',
+        '<path d="M134 46l8-7" fill="none" stroke="#DF4C39" stroke-width="2.4" stroke-linecap="round"/>',
+        '<path d="M134 66l8 7" fill="none" stroke="#DF4C39" stroke-width="2.4" stroke-linecap="round"/>',
+        '<text x="44" y="119" font-size="10.5" font-weight="900" fill="#847E88" font-family="inherit">/p/ · pan</text>',
+        '</svg></div>',
+        '</div>'
+      ].join(''),
+      steps: [
+        '<strong style="color:var(--coral);font-weight:900">F</strong>는 윗니로 아랫입술을 살짝 스치듯 물고 “프—” 하고 바람을 빼요. fan · coffee.',
+        '<strong style="color:var(--coral);font-weight:900">P</strong>는 두 입술을 붙였다가 “팡” 하고 터뜨려요. 윗니가 입술에 닿으면 안 돼요. pan · copy.',
+        '손바닥을 입 앞에 대 보세요. F는 바람이 계속 느껴지고, P는 한 번만 톡 끊겨요.'
+      ],
+      ko: '에프는 윗니로 아랫입술을 살짝 물고 바람을 빼고, 피는 두 입술을 붙였다가 터뜨려 주세요.',
+      pair: true,
+      words: [[['fan', '/fæn/'], ['pan', '/pæn/']], [['coffee', '/ˈkɔːfi/'], ['copy', '/ˈkɑːpi/']]]
+    }
+  };
+
+  var PLS = { cur: 'th' };
+
+  function plVoice(lang){
+    try{
+      var vs = window.speechSynthesis ? (window.speechSynthesis.getVoices() || []) : [];
+      var pre = lang.slice(0, 2).toLowerCase();
+      for(var i = 0; i < vs.length; i++){ if(vs[i].lang && vs[i].lang.toLowerCase().indexOf(pre) === 0) return vs[i]; }
+    }catch(e){}
+    return null;
+  }
+  function speakLang(text, lang, rate){
+    if(!window.speechSynthesis || !text){ toast('이 기기에서는 소리가 나지 않아요'); return; }
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || 'en-US'; u.rate = rate || 0.92; u.pitch = 1;
+      var v = /^ko/i.test(u.lang) ? plVoice('ko') : (vVoice || pickVoice());
+      if(v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    }catch(e){ toast('소리를 켤 수 없어요'); }
+  }
+
+  function plWordBtn(w, p){
+    return '<button class="pl-word" data-say="' + w + '"><b>' + w + '</b><span>' + p + '</span>' + SPK_ICON + '</button>';
+  }
+
+  function plRender(){
+    var d = PL[PLS.cur], stage = q('#plStage');
+    if(!stage || !d) return;
+    stage.innerHTML = d.svg;
+    q('#plTitle').innerHTML = '<em>' + d.no + '</em>' + d.title;
+    q('#plSteps').innerHTML = d.steps.map(function(s, i){
+      return '<div class="pl-step"><b>' + (i + 1) + '</b><div>' + s + '</div></div>';
+    }).join('');
+    var words = q('#plWords');
+    if(d.pair){
+      words.innerHTML = d.words.map(function(pair){
+        return '<div class="pl-row">' + pair.map(function(w){ return plWordBtn(w[0], w[1]); }).join('<span class="pl-vs">vs</span>') + '</div>';
+      }).join('');
+    }else{
+      words.innerHTML = d.words.map(function(w){ return plWordBtn(w[0], w[1]); }).join('');
+    }
+    qa('#plWords .pl-word').forEach(function(b){
+      b.addEventListener('click', function(){
+        qa('#plWords .pl-word').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        setTimeout(function(){ b.classList.remove('on'); }, 1200);
+        speakLang(b.dataset.say, 'en-US', 0.82);
+      });
+    });
+    qa('#plTabs .pl-tab').forEach(function(b){ b.classList.toggle('on', b.dataset.pl === PLS.cur); });
+  }
+
+  qa('#plTabs .pl-tab').forEach(function(b){
+    b.addEventListener('click', function(){ PLS.cur = b.dataset.pl; plRender(); });
+  });
+  q('#plKor') && q('#plKor').addEventListener('click', function(){ speakLang(PL[PLS.cur].ko, 'ko-KR', 0.98); });
+  plRender();
 
   homeRender(); kPinRender(); kHint(); kLogRender();
 

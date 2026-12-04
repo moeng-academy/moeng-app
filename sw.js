@@ -1,7 +1,7 @@
 /* 모잉 MoEng · 통합 학원 앱 — 최소 서비스 워커
    설치/활성화만 처리하고, 모든 요청은 네트워크로 그대로 통과시킵니다.
    (홈 화면에 설치 가능한 앱으로 인식되기 위한 최소 구성) */
-const CACHE = 'moeng-app-v2';
+const CACHE = 'moeng-app-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
